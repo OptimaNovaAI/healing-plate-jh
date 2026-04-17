@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>Healing Plate • Brother Jacquay Henderson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f1e6;
+    --cream-deep: #efe6d2;
+    --ink: #16110a;
+    --ink-soft: #3a3226;
+    --sage: #6b8e65;
+    --sage-deep: #2f4a2c;
+    --terracotta: #b85a2e;
+    --gold: #b8891f;
+    --gold-soft: #e8c878;
+    --plum: #5a3350;
+    --line: #d9c9a8;
+    --shadow: 0 1px 2px rgba(31,26,18,0.06), 0 8px 24px rgba(31,26,18,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    background: #f7f1e6;
+    color-scheme: light;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 400;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(201, 154, 46, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(107, 142, 101, 0.08) 0%, transparent 50%);
+    background-color: var(--cream);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+    position: relative;
+    z-index: 2;
+    background: var(--cream);
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 32px 0 56px;
+    position: relative;
+    animation: fadeUp 0.9s ease-out;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--terracotta);
+  }
+
+  .hero-sub {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    max-width: 620px;
+    margin: 0 auto 12px;
+    font-style: italic;
+  }
+
+  .dedication {
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    margin-top: 16px;
+  }
+
+  .dedication strong {
+    color: var(--sage-deep);
+    font-weight: 600;
+  }
+
+  /* SECTION HEADERS */
+  .section {
+    margin-top: 72px;
+    animation: fadeUp 0.9s ease-out both;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-number {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    font-feature-settings: "tnum";
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  /* QUICK FACTS STRIP */
+  .quick-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 16px;
+  }
+
+  .quick-cell {
+    background: var(--cream);
+    padding: 24px 22px;
+    transition: background 0.3s;
+  }
+
+  .quick-cell:hover { background: var(--cream-deep); }
+
+  .quick-cell .label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .quick-cell .val {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  /* FOOD CARDS GRID */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .food-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 28px 26px;
+    position: relative;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .food-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .food-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 40px; height: 3px;
+    background: var(--accent, var(--sage));
+  }
+
+  .food-card[data-accent="sage"] { --accent: var(--sage); }
+  .food-card[data-accent="terracotta"] { --accent: var(--terracotta); }
+  .food-card[data-accent="gold"] { --accent: var(--gold); }
+  .food-card[data-accent="plum"] { --accent: var(--plum); }
+  .food-card[data-accent="deep"] { --accent: var(--sage-deep); }
+
+  .card-num {
+    font-family: 'Fraunces', serif;
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .card-why {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .card-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .card-list li {
+    font-size: 13px;
+    padding: 5px 11px;
+    background: var(--cream-deep);
+    border-radius: 100px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* PLATE VISUAL */
+  .plate-section {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .plate-wrap {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .plate {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: var(--cream-deep);
+    position: relative;
+    box-shadow:
+      inset 0 0 0 2px var(--line),
+      inset 0 0 0 14px var(--cream),
+      inset 0 0 0 16px var(--line),
+      0 20px 40px rgba(31,26,18,0.12);
+    overflow: hidden;
+  }
+
+  .slice {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 50%; height: 50%;
+    transform-origin: 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 20px;
+  }
+
+  .slice .pct {
+    font-size: 28px;
+    font-weight: 600;
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .slice.veg {
+    transform: rotate(180deg);
+    clip-path: polygon(100% 100%, 100% 0, 0 0);
+    background: var(--sage);
+  }
+
+  .slice.veg .content { transform: rotate(180deg) translate(20%, 30%); text-align: center; }
+
+  .slice.protein {
+    transform: rotate(0deg);
+    clip-path: polygon(100% 100%, 100% 0, 0 0);
+    background: var(--terracotta);
+  }
+
+  .slice.protein .content { transform: translate(20%, -50%); text-align: center; }
+
+  .slice.grain {
+    transform: rotate(90deg);
+    clip-path: polygon(100% 100%, 100% 0, 0 0);
+    background: var(--gold);
+  }
+
+  .slice.grain .content { transform: rotate(-90deg) translate(-30%, 30%); text-align: center; }
+
+  .plate-copy h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .plate-copy p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+  }
+
+  .swatch {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .swatch.sage { background: var(--sage); }
+  .swatch.terracotta { background: var(--terracotta); }
+  .swatch.gold { background: var(--gold); }
+
+  .legend-item strong {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* MEAL IDEAS */
+  .meals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .meal {
+    padding: 22px 24px;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--cream-deep) 100%);
+    border-left: 3px solid var(--sage);
+    position: relative;
+  }
+
+  .meal .time {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--sage-deep);
+    margin-bottom: 8px;
+  }
+
+  .meal .dish {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  /* DECISION MAP */
+  .decision-map {
+    display: grid;
+    gap: 14px;
+  }
+
+  .decision {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .decision:last-child { border-bottom: none; }
+
+  .decision .condition {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--sage-deep);
+    font-style: italic;
+  }
+
+  .decision .action {
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .decision.alert { background: linear-gradient(90deg, rgba(198,107,61,0.08) 0%, transparent 70%); padding-left: 18px; }
+  .decision.alert .condition { color: var(--terracotta); font-style: normal; font-weight: 600; }
+
+  /* CARE NOTE */
+  .care-note {
+    margin-top: 72px;
+    padding: 40px 44px;
+    background: var(--ink);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .care-note::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,154,46,0.25), transparent 70%);
+  }
+
+  .care-note .tag {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 14px;
+    font-weight: 500;
+    position: relative;
+  }
+
+  .care-note h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 14px;
+    line-height: 1.3;
+    position: relative;
+  }
+
+  .care-note p {
+    font-size: 15px;
+    line-height: 1.7;
+    opacity: 0.85;
+    max-width: 720px;
+    position: relative;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  .footer .flourish {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--sage-deep);
+    margin-bottom: 10px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 780px) {
+    .container { padding: 32px 20px 60px; }
+    .plate-section { grid-template-columns: 1fr; gap: 32px; }
+    .decision { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
+    .section-title { font-size: 1.6rem; }
+    .care-note { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">A Healing Plate</div>
+    <h1>Recover well, <em>eat with intention.</em></h1>
+    <p class="hero-sub">A simple guide to the foods that help the body mend and the eyes stay strong, built for the week ahead and the weeks that follow.</p>
+    <div class="dedication">For <strong>Brother Jacquay Henderson</strong> &nbsp;·&nbsp; with love from Brother Joe</div>
+  </header>
+
+  <!-- QUICK FACTS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2 class="section-title">The short version</h2>
+    </div>
+    <div class="quick-strip">
+      <div class="quick-cell">
+        <div class="label">Priority One</div>
+        <div class="val">Protein at every meal</div>
+      </div>
+      <div class="quick-cell">
+        <div class="label">For the Eyes</div>
+        <div class="val">Leafy greens and color</div>
+      </div>
+      <div class="quick-cell">
+        <div class="label">Hydration</div>
+        <div class="val">Water, broth, smoothies</div>
+      </div>
+      <div class="quick-cell">
+        <div class="label">Golden Rule</div>
+        <div class="val">Surgeon's orders first</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PLATE -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Build the plate</h2>
+    </div>
+    <div class="plate-section">
+      <div class="plate-wrap">
+        <div class="plate">
+          <div class="slice veg"><div class="content"><span class="pct">½</span>Veg &amp; Fruit</div></div>
+          <div class="slice protein"><div class="content"><span class="pct">¼</span>Protein</div></div>
+          <div class="slice grain"><div class="content"><span class="pct">¼</span>Grains</div></div>
+        </div>
+      </div>
+      <div class="plate-copy">
+        <h3>One plate, three jobs.</h3>
+        <p>Half the plate is vegetables and fruit, especially leafy greens and colorful produce. A quarter is protein for tissue repair. A quarter is whole grains or starch for steady energy. A glass of water on the side.</p>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch sage"></span><div><strong>Greens &amp; color</strong> · lutein, vitamins A and C</div></div>
+          <div class="legend-item"><span class="swatch terracotta"></span><div><strong>Protein</strong> · rebuilds tissue, closes wounds</div></div>
+          <div class="legend-item"><span class="swatch gold"></span><div><strong>Grains &amp; starch</strong> · energy to heal</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOD GROUPS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2 class="section-title">What to reach for</h2>
+    </div>
+    <div class="food-grid">
+
+      <div class="food-card" data-accent="terracotta">
+        <div class="card-num">Group 01</div>
+        <h3 class="card-title">Protein for repair</h3>
+        <p class="card-why">The body's primary building block for closing wounds and rebuilding tissue.</p>
+        <ul class="card-list">
+          <li>Chicken</li><li>Turkey</li><li>Fish</li><li>Eggs</li><li>Greek yogurt</li><li>Cottage cheese</li><li>Tofu</li><li>Beans</li><li>Lentils</li><li>Protein smoothies</li>
+        </ul>
+      </div>
+
+      <div class="food-card" data-accent="sage">
+        <div class="card-num">Group 02</div>
+        <h3 class="card-title">Dark leafy greens</h3>
+        <p class="card-why">Lutein and zeaxanthin are the two compounds ophthalmologists point to again and again.</p>
+        <ul class="card-list">
+          <li>Spinach</li><li>Kale</li><li>Collards</li><li>Swiss chard</li><li>Romaine</li><li>Broccoli</li><li>Peas</li>
+        </ul>
+      </div>
+
+      <div class="food-card" data-accent="gold">
+        <div class="card-num">Group 03</div>
+        <h3 class="card-title">Orange and yellow produce</h3>
+        <p class="card-why">Beta-carotene converts to vitamin A, the vitamin tied directly to vision.</p>
+        <ul class="card-list">
+          <li>Carrots</li><li>Sweet potatoes</li><li>Pumpkin</li><li>Butternut squash</li><li>Cantaloupe</li><li>Mango</li>
+        </ul>
+      </div>
+
+      <div class="food-card" data-accent="terracotta">
+        <div class="card-num">Group 04</div>
+        <h3 class="card-title">Vitamin C</h3>
+        <p class="card-why">Without it, the body cannot form collagen, and collagen is how wounds close.</p>
+        <ul class="card-list">
+          <li>Oranges</li><li>Strawberries</li><li>Kiwi</li><li>Bell peppers</li><li>Tomatoes</li><li>Broccoli</li><li>Brussels sprouts</li><li>Potatoes</li>
+        </ul>
+      </div>
+
+      <div class="food-card" data-accent="plum">
+        <div class="card-num">Group 05</div>
+        <h3 class="card-title">Zinc</h3>
+        <p class="card-why">Supports both wound healing and eye health. A small nutrient that does heavy lifting.</p>
+        <ul class="card-list">
+          <li>Oysters</li><li>Beef</li><li>Turkey</li><li>Shrimp</li><li>Lentils</li><li>Pumpkin seeds</li><li>Fortified cereals</li><li>Cheddar</li>
+        </ul>
+      </div>
+
+      <div class="food-card" data-accent="deep">
+        <div class="card-num">Group 06</div>
+        <h3 class="card-title">Omega-3 fats</h3>
+        <p class="card-why">The anti-inflammatory fats most commonly found in eye-healthy eating patterns.</p>
+        <ul class="card-list">
+          <li>Salmon</li><li>Sardines</li><li>Trout</li><li>Tuna</li><li>Chia seeds</li><li>Flaxseed</li><li>Walnuts</li>
+        </ul>
+      </div>
+
+      <div class="food-card" data-accent="gold">
+        <div class="card-num">Group 07</div>
+        <h3 class="card-title">Gentle, if appetite is low</h3>
+        <p class="card-why">The first few days, comfort and calories matter more than perfection.</p>
+        <ul class="card-list">
+          <li>Scrambled eggs</li><li>Oatmeal with berries</li><li>Yogurt with fruit</li><li>Lentil soup</li><li>Smoothies with spinach</li><li>Soft rice bowls</li><li>Mashed sweet potato</li>
+        </ul>
+      </div>
+
+      <div class="food-card" data-accent="sage">
+        <div class="card-num">Group 08</div>
+        <h3 class="card-title">Fluids</h3>
+        <p class="card-why">Hydration quietly does more for recovery than most people give it credit for.</p>
+        <ul class="card-list">
+          <li>Water</li><li>Milk</li><li>Broth-based soups</li><li>Low-sugar smoothies</li><li>Herbal tea</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SAMPLE DAY -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2 class="section-title">A sample day on the plate</h2>
+    </div>
+    <div class="meals">
+      <div class="meal">
+        <div class="time">Morning</div>
+        <div class="dish">Scrambled eggs with wilted spinach, a slice of whole grain toast, and orange slices.</div>
+      </div>
+      <div class="meal">
+        <div class="time">Midday</div>
+        <div class="dish">Lentil soup with kale, a side of strawberries, and water with lemon.</div>
+      </div>
+      <div class="meal">
+        <div class="time">Snack</div>
+        <div class="dish">Greek yogurt with blueberries and a handful of walnuts.</div>
+      </div>
+      <div class="meal">
+        <div class="time">Evening</div>
+        <div class="dish">Baked salmon, mashed sweet potato with olive oil, and steamed broccoli.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DECISION MAP -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <h2 class="section-title">If this, then that</h2>
+    </div>
+    <div class="decision-map">
+      <div class="decision">
+        <div class="condition">If eating normally</div>
+        <div class="action">Balanced plates: protein, vegetables and fruit, a whole grain or starch, and water.</div>
+      </div>
+      <div class="decision">
+        <div class="condition">If chewing feels hard</div>
+        <div class="action">Lean on softer options. Eggs, yogurt, soups, oatmeal, smoothies, mashed sweet potato, and tender fish.</div>
+      </div>
+      <div class="decision">
+        <div class="condition">If the surgeon gave restrictions</div>
+        <div class="action">Those instructions win every time. This guide yields to them without question.</div>
+      </div>
+      <div class="decision alert">
+        <div class="condition">Call the surgeon if</div>
+        <div class="action">Nausea, vomiting, dehydration, poor intake, worsening pain, or any concern about a medication interaction shows up. Sooner rather than later.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARE NOTE -->
+  <section class="care-note">
+    <div class="tag">A Note on Care</div>
+    <h3>Food from the kitchen, not the supplement aisle.</h3>
+    <p>It is usually better to get these nutrients from real food rather than high-dose supplements, unless the surgeon or doctor specifically recommends one. In the first few days, the goal is simple: enough calories, enough protein, enough fluids, and foods that feel good to eat. The deeper eye-health benefits come from the pattern repeated over weeks and months, not from any single meal. Healing is a rhythm, not a race.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="flourish">Wishing you a smooth, gentle recovery.</div>
+    <div>This dashboard offers general educational guidance. It is not a substitute for personal medical advice.<br>Sources: American Academy of Ophthalmology · NIH Office of Dietary Supplements · Mayo Clinic · Cleveland Clinic.</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
